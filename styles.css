@@ -1,0 +1,285 @@
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: Arial, sans-serif;
+  background: #fcb1ff;
+  
+  color: #160217;
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+
+
+
+
+/*          H E A D E R  */
+/* ------------------------------ */
+
+.header {
+  background: #2c082d;
+  color: white;
+  padding: 22px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.milestone-logo {
+  font-weight: bold;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+.header a:hover {
+  color: #a316a8;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+
+
+
+
+/*          M A I N */
+/* ------------------------------ */
+main {
+  flex: 1;     
+  padding: 20px;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.hidden {
+  display: none;        /**/
+}
+
+/* HERO  */
+.hero {
+  background: #5e0a60;
+  color: white;
+  padding: 60px 40px;
+  text-align: center;
+  margin-bottom: 30px;
+}
+.hero h1 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+.hero p {
+    color: #a316a8;
+}
+
+
+
+
+
+
+/*          B U T T O N S  */
+/* ------------------------------ */
+.btn {
+  display: inline-block;
+  background: #a316a8;
+  color: white;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+.btn:hover {
+  background: #5e0a60;
+}
+
+
+
+
+
+
+
+/*          P R O D U C T     C A R D S  */
+/* ------------------------------ */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: #e1ffde;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.card img {
+  background: #ffffff;
+  width: 100%;
+  height: 100px;
+  object-fit: cover;
+  cursor: pointer;
+}
+.card-body {
+  padding: 10px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.card h3 {
+  font-size: 1rem;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+.card .price {
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+.card button {
+  margin-top: auto;
+  width: 100%;
+}
+
+
+
+
+
+
+/*         S I N G L E    P R O D U C T     */
+/* ------------------------------ */
+.product-detail {
+  display: flex;
+  gap: 24px;
+  background: #e1ffde;
+  padding: 20px;
+  border-radius: 20px;
+}
+.product-detail img {
+  width: 300px;
+  height: auto;
+  object-fit: contain;
+  background: #ffffff;
+}
+
+
+.price {
+  font-size: 1.3rem;
+  font-weight: bold;
+  margin: 8px 0;
+}
+.qty-row {
+  margin-top: 20px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.qty-row input {
+  width: 50px;
+  padding: 4px;
+}
+
+
+
+
+
+
+
+
+/*           C A R T   */
+/* ------------------------------ */
+#cart-items {
+  background: #e1ffde;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.cart-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  border-bottom: 1px solid #eee;
+}
+.cart-row img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  background: #ffffff;
+}
+.cart-row .info {
+  flex: 1;
+}
+
+.total {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin: 16px;
+}
+
+
+
+
+
+
+
+/*           F O O T E R   */
+/* ------------------------------ */
+.footer {
+  background: #2c082d;
+  color: white;
+  text-align: center;
+  padding: 16px;
+  font-size: 0.9rem;
+}
+.footer a {
+  color: #a316a8;
+}
+
+
+
+
+
+/*           A B O U T    D I A L O G   */
+/* ------------------------------ */
+dialog {
+  border-radius: 8px;
+  padding: 24px;
+  max-width: 400px;
+}
+
+dialog::backdrop {
+  background: rgba(0,0,0,0.4);
+}
+
+/* =========================================
+   TOAST (notification)
+   ========================================= */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #159109;
+  color: white;
+  padding: 12px 18px;
+  border-radius: 6px;
+  z-index: 100;
+  font-weight: bold;
+}
+
+.toast.hidden {
+  display: none;
+}
+
+/* =========================================
+   MOBILE ADJUSTMENT
+   ========================================= */
+@media (max-width: 600px) {
+  .product-detail {
+    flex-direction: column;
+  }
+
+  .product-detail img {
+    width: 100%;
+  }
+}

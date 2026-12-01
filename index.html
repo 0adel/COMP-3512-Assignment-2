@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" 
+  content="width=device-width, initial-scale=1.0">
+  <title>Milestone - Assignment 2</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="script.js"></script>
+</head>
+
+
+
+<body>
+
+
+  <!-- H E A D E R -->
+  <!-- ------------------------------ -->
+  <header class="header">
+
+    <a class="milestone-logo" data-view="home">Milestone</a>
+
+    <a data-view="home">Home</a>
+    <a data-view="browse">Browse</a>
+    <a data-view="cart">Cart (<span id="cart-count">0</span>)</a>
+    <a id="about-btn">About Us</a>
+
+    <!-- Each data-VIEW tells JS which VIEW to show when clicked -->
+
+  </header>
+
+
+
+
+  <!-- M A I N -->
+  <!-- ------------------------------ -->
+  <main>
+
+        <!-- HOME VIEW -->
+        <section id="home-view" class="view">
+
+        <div class="hero">
+            <h1>Welcome to Milestone Shopping!</h1>
+            <p>(Not to be confused with Milestone the restaurant)</p>
+            <p><br></p>
+            <a class="btn" data-view="browse">Browse Products</a>
+        </div>
+
+        <h2>Featured Products</h2>
+        <p><br></p>
+        <div id="featured-list" class="product-grid"></div>
+
+        <!-- Extra large hero image + Handful of featured products. -->
+        <!-- Page starts visible. All others start hidden until accessed. -->
+
+        </section>
+
+
+
+        <!-- BROWSE VIEW -->
+        <section id="browse-view" class="view hidden">
+
+        <h2>Browse Products</h2>
+        <p><br></p>
+        <div id="browse-list" class="product-grid"></div>
+        
+        </section>
+
+
+
+        <!-- SINGLE PRODUCT VIEW -->
+        <section id="product-view" class="view hidden">
+
+        <p><a href="#" data-view="browse">← Back to Browse</a></p>
+        <div class="product-detail">
+
+            <img id="p-image" src="" alt="">
+            <div>
+
+            <h1 id="p-title"></h1>
+            <p id="p-price" class="price"></p>
+
+            <p id="p-stock"></p>
+            <p id="p-rating"></p>
+
+            <p id="p-description"></p>
+            <div class="qty-row">
+                <label>Quantity: <input type="number" 
+                    id="p-qty" value="1" min="1"></label>
+                <button id="add-cart-btn" class="btn">Add to Cart</button>
+            </div>
+
+            </div>
+
+        </div>
+
+        </section>
+
+
+
+        <!-- CART VIEW -->
+        <section id="cart-view" class="view hidden">
+
+        <h2>Your current Cart:</h2>
+
+        <!-- Message shown when the cart is empty -->
+        
+        <div id="cart-empty" class="hidden">
+            <p>Your cart is currently empty.</p>
+            <a href="#" class="btn" data-view="browse">Resume Shopping</a>
+        </div>
+
+        <!-- Segment shown when items are in the cart -->
+        
+        <div id="cart-filled" class="hidden">
+            <div id="cart-items"></div>
+
+            <h3>Shipping Options</h3>
+
+            <label for="shipping-method">Shipping Method:</label>
+            <select id="shipping-method">
+                <option value="standard">Standard</option>
+                <option value="express">Express</option>
+                <option value="priority">Priority</option>
+            </select>
+
+            <br><br>
+
+            <label for="shipping-destination">Shipping Destination:</label>
+            <select id="shipping-destination">
+                <option value="canada">Canada</option>
+                <option value="us">United States</option>
+                <option value="international">International</option>
+            </select>
+
+            <h3>Order Summary</h3>
+
+            <p>Subtotal: <span id="cart-subtotal">$0.00</span></p>
+            <p>Shipping: <span id="shipping-cost">$0.00</span></p>
+            <p>Tax: <span id="cart-tax">$0.00</span></p>
+            <h3>Total: <span id="cart-total">$0.00</span></h3>
+
+            <button id="checkout-btn" class="btn">Checkout</button>
+        </div>
+
+        <!-- Total price and list of items changed via JavaScript -->
+
+        </section>
+
+    </main>
+
+
+
+
+  <!-- F O O T E R -->
+  <!-- ------------------------------ -->
+  <footer class="footer">
+
+    <p>Milestone</p>
+
+    <a href="https://github.com/0adel/COMP-3512-Assignment-1-Milestone" 
+    target="_blank">  GitHub Page</a>
+    
+  </footer>
+
+
+
+  <!-- A B O U T    U S    D I A L O G -->
+  <!-- ------------------------------ -->
+  <dialog id="about-dialog">
+
+    <h2>About Us</h2>
+
+    <h3>Developter: Dara Adeleye</h3>
+    
+    <p>
+        Milestone is a shopping website developed for COMP 3512 Assignment 2.
+        Users can browse products, view product details, add items to their
+        shopping cart, and calculate their order totals.
+    </p>
+
+    <p><br></p>
+    <p>This is the final result of my COMP 3512 Assignment 2: a single-page application.</p>
+    <p><br></p>
+    <p>This website was created via frequent cross-references of class content.</p>
+    <p><br></p>
+
+    <p>Technologies Used:
+        <br> - HTML5
+        <br> - CSS3
+        <br> - JavaScript
+        <br> - DummyJSON API
+        <br> - Local Storage
+    </p>
+    <p><br></p>
+    <p> Product information is retrieved from the DummyJSON API.
+        JavaScript is used to manage the website's functionality and
+        shopping cart. </p>
+    <p><br></p>
+
+    <button id="close-about" class="btn">Close</button>
+    
+  </dialog>
+
+
+
+  <!-- T O A S T -->
+  <!-- ------------------------------ -->
+
+  <div id="toast" class="toast hidden"></div>
+
+
+</body>
+</html>
